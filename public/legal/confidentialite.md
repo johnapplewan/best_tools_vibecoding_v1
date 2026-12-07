@@ -30,21 +30,15 @@ Le site fonctionne avec des **pseudonymes**. Il ne demande ni nom, ni prénom, n
 
 Lors de la connexion avec GitHub, le site lit votre profil GitHub public, puis **révoque immédiatement** l'autorisation accordée : aucun jeton d'accès GitHub n'est conservé.
 
-## Cookies et stockage dans votre navigateur
+## Cookies et traceurs
 
-Relevé d'après le code du site :
+Le détail des cookies, du stockage local et des services externes chargés par votre navigateur est sur la page [Cookies et traceurs](/cookies).
 
-| Nom | Type | Rôle | Durée |
-|---|---|---|---|
-| `vt_session` | Cookie (HttpOnly, SameSite=Lax) | Garder votre session de membre ouverte | 30 jours |
-| `vt_oauth_state` | Cookie (HttpOnly, SameSite=Lax) | Sécuriser la connexion avec GitHub | 10 minutes |
-| `vt-theme` | Stockage local | Mémoriser le thème clair ou sombre | Jusqu'à ce que vous l'effaciez |
-| `vt-device` | Stockage local | Identifiant aléatoire pour éviter qu'un même appareil note deux fois un outil | Jusqu'à ce que vous l'effaciez |
-| `cf2-…` | Stockage local | Progression sur la page « Comment faire ? » (fiches faites, feuille de route, compétences, certifs) | Jusqu'à ce que vous l'effaciez |
+- Les éléments nécessaires au fonctionnement (session, sécurité de la connexion, thème, mémorisation de vos choix) sont toujours actifs.
+- Les polices, les icônes et images externes et les vidéos ne sont chargées **qu'avec votre accord**, usage par usage. Votre choix est conservé 6 mois.
+- [Paramétrer vos choix](/cookies#parametrer) à tout moment, depuis le lien en bas de chaque page.
 
 Le site n'intègre **aucun outil de mesure d'audience, aucune publicité et aucun bouton de réseau social**.
-
-[À COMPLÉTER : vérifier dans le tableau de bord Cloudflare si des services ajoutent des traceurs (par exemple Web Analytics ou la protection anti-robots, qui peuvent déposer leurs propres cookies), puis indiquer ici la liste définitive des traceurs et la nécessité ou non d'un consentement.]
 
 ## Destinataires et services tiers
 
@@ -55,11 +49,11 @@ Le site n'intègre **aucun outil de mesure d'audience, aucune publicité et aucu
 - **Telegram** : alerte envoyée à l'administrateur (sujet et référence d'un message de contact, demandes de rappel du Check-up). Le contenu du message de contact n'y est pas envoyé.
 - **Resend** (si activé) : envoi par email à l'administrateur du message de contact, avec votre adresse en réponse.
 
-**Ressources chargées par votre navigateur** (ces services reçoivent votre adresse IP et des informations techniques sur votre navigateur) :
-- **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) : polices d'écriture, sur toutes les pages.
-- **Google** (`www.google.com`, et les adresses `gstatic.com` vers lesquelles il redirige) : petites icônes des outils sur la page Outils.
-- **GitHub** (`opengraph.githubassets.com`) : images d'aperçu des projets liés à un dépôt GitHub.
-- **GitHub** (`avatars.githubusercontent.com`) : photo de profil, seulement pour les membres qui ont choisi d'afficher leur avatar GitHub.
+**Ressources chargées par votre navigateur, uniquement avec votre accord** (ces services reçoivent alors votre adresse IP et des informations techniques sur votre navigateur) :
+- **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) : polices d'écriture (usage « Polices d'écriture »).
+- **Google** (`www.google.com`, et les adresses `gstatic.com` vers lesquelles il redirige) : petites icônes des outils sur la page Outils (usage « Icônes et images externes »).
+- **GitHub** (`opengraph.githubassets.com`) : images d'aperçu des projets liés à un dépôt GitHub (usage « Icônes et images externes »).
+- **GitHub** (`avatars.githubusercontent.com`) : photo de profil, seulement pour les membres qui ont choisi d'afficher leur avatar GitHub (usage « Icônes et images externes »).
 
 [À COMPLÉTER : transferts de données hors de l'Union européenne et garanties applicables pour chacun de ces services.]
 
@@ -73,4 +67,4 @@ Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une 
 
 ## Effacer les données de votre navigateur
 
-Vous pouvez effacer à tout moment les cookies et le stockage local du site depuis les réglages de votre navigateur. Vous serez alors déconnecté, et votre progression sur « Comment faire ? » sera remise à zéro.
+Vous pouvez effacer à tout moment les cookies et le stockage local du site depuis les réglages de votre navigateur. Vous serez alors déconnecté, votre progression sur « Comment faire ? » sera remise à zéro et vos choix sur les cookies vous seront redemandés.

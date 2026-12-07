@@ -31,13 +31,30 @@ export async function api(path, { method = "GET", body } = {}) {
     body: body ? JSON.stringify(body) : undefined,
     credentials: "same-origin",
   });
-  const data = await res.json().catch(() => ({}));
+  const data = withoutExternalMedia(await res.json().catch(() => ({})));
   if (!res.ok) {
     const err = new Error(data.reason || data.error || `HTTP ${res.status}`);
     Object.assign(err, { status: res.status, field: data.field, code: data.error });
     throw err;
   }
   return data;
+}
+
+// Sans accord pour « Icônes et images externes », les images servies par GitHub (aperçus, avatars)
+// ne sont pas chargées : on retire leurs adresses des réponses de l'API (voir /assets/consentement.js).
+export const mediaAllowed = () => !!window.VTConsent?.allowed("images");
+export function mediaUrl(url) {
+  if (!url) return "";
+  return url.startsWith("/") || mediaAllowed() ? url : "";
+}
+function withoutExternalMedia(value) {
+  if (mediaAllowed() || !value || typeof value !== "object") return value;
+  if (Array.isArray(value)) { value.forEach(withoutExternalMedia); return value; }
+  for (const [k, v] of Object.entries(value)) {
+    if ((k === "thumbnail" || k === "avatar") && typeof v === "string") value[k] = mediaUrl(v) || null;
+    else if (v && typeof v === "object") withoutExternalMedia(v);
+  }
+  return value;
 }
 
 let mePromise;
@@ -58,7 +75,7 @@ function hash(str) {
 }
 export function avatarHTML(member, size = "") {
   const cls = `avatar ${size}`;
-  if (member.avatar) return `<span class="${cls}"><img src="${esc(member.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
+  if (mediaUrl(member.avatar)) return `<span class="${cls}"><img src="${esc(member.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`;
   const h = hash(member.code || member.pseudo);
   const a = h % 360, b = (a + 60 + (h >> 9) % 80) % 360;
   const letter = esc((member.pseudo || "?")[0].toUpperCase());
@@ -133,12 +150,14 @@ export const FOOTER_LINKS = [
   [ORGANISME_URL || "/info-site#site-de-john-apple", "Site de John Apple"],
   ["/confidentialite", "Cookies / Données personnelles"],
   ["/mentions-legales", "Mentions légales"],
+  ["/cookies#parametrer", "Paramétrer vos choix"],
 ];
 
 export function footerHTML(current = location.pathname) {
   const items = FOOTER_LINKS.map(([href, label]) => {
     const external = /^https?:\/\//.test(href);
-    return `<li><a href="${esc(href)}"${href === current ? ' aria-current="page"' : ""}${external ? ' rel="noopener"' : ""}>${esc(label)}</a></li>`;
+    const opener = href.endsWith("#parametrer") ? " data-consent-open" : "";
+    return `<li><a href="${esc(href)}"${href === current ? ' aria-current="page"' : ""}${external ? ' rel="noopener"' : ""}${opener}>${esc(label)}</a></li>`;
   }).join("");
   return `<footer><div class="wrap">
     <nav aria-label="Pied de page"><ul class="footer-links">${items}</ul></nav>
