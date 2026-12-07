@@ -8,9 +8,8 @@
 <meta name="description" content="Les meilleurs outils de vibe coding comparés : post X de Himanshu Hingorani, liste awesome-vibecoding et mes outils du quotidien. Notes, étoiles GitHub et avis des visiteurs.">
 <meta name="theme-color" content="#07070c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/consentement.css">
+<script src="/assets/consentement.js"></script>
 <style>
 :root {
   --bg: #f7f7fb;
@@ -558,7 +557,7 @@ function card(t, i) {
   const show = my || Math.round(avg);
   return `<article class="card" style="animation-delay:${Math.min(i, 12) * 30}ms" data-id="${t.id}">
     <div class="card-top">
-      <div class="favicon"><img src="https://www.google.com/s2/favicons?domain=${host(t.url)}&sz=64" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${t.name[0]}'))"></div>
+      <div class="favicon">${window.VTConsent?.allowed("images") ? `<img src="https://www.google.com/s2/favicons?domain=${host(t.url)}&sz=64" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${t.name[0]}'))">` : t.name[0]}</div>
       <div style="min-width:0">
         <h3><a href="${t.url}" target="_blank" rel="noopener">${t.name}</a></h3>
         <div class="meta"><span class="tag">${t.tag}</span>${t.src.map(s => `<span class="src src-${s}" title="${SOURCES[s].long}">${SOURCES[s].label}</span>`).join("")}${t.unverified ? '<span class="warn" title="Lu sur une capture basse résolution">Lien à vérifier</span>' : ""}</div>

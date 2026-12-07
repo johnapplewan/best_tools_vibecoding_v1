@@ -21,12 +21,13 @@ Vibe Tools est une plateforme communautaire autour du vibe coding : un catalogue
 
 ## Polices d'écriture
 
-Inter, Instrument Serif et JetBrains Mono, chargées depuis Google Fonts.
+Inter, Instrument Serif et JetBrains Mono, chargées depuis Google Fonts **uniquement avec votre accord** ([Paramétrer vos choix](/cookies#parametrer)). Sans accord, le site utilise les polices de votre appareil.
 
 ## Liens utiles
 
 - [Aide](/aide)
 - [Accessibilité](/accessibilite)
+- [Cookies et traceurs](/cookies)
 - [Cookies et données personnelles](/confidentialite)
 - [Mentions légales](/mentions-legales)
 - [Conditions générales d'utilisation](/cgu)

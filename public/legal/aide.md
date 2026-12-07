@@ -30,6 +30,10 @@ Sur la fiche d'un membre du [showroom](/showroom), le bouton « ⚑ Signaler » 
 - Vérifiez que JavaScript est activé : le site en a besoin pour fonctionner.
 - Si votre progression sur « Comment faire ? » a disparu, c'est qu'elle est enregistrée dans votre navigateur : elle ne suit pas d'un appareil à l'autre et s'efface avec les données du site.
 
+## Polices, images et vidéos
+
+Les polices d'écriture, les icônes et images externes et les vidéos viennent de services externes : elles ne s'affichent qu'avec votre accord. Pour changer vos choix, utilisez le lien [Paramétrer vos choix](/cookies#parametrer) en bas de chaque page.
+
 ## Nous contacter
 
 Le [formulaire de contact](/contact) permet de poser une question, de signaler un problème, de demander une alternative accessible ou d'exercer vos droits sur vos données.
@@ -38,4 +42,5 @@ Le [formulaire de contact](/contact) permet de poser une question, de signaler u
 
 - [Conditions générales d'utilisation](/cgu)
 - [Charte déontologique](/charte)
+- [Cookies et traceurs](/cookies)
 - [Cookies et données personnelles](/confidentialite)
