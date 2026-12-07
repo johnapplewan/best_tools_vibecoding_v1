@@ -127,10 +127,50 @@
     return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; });
   }
 
+  // Détail des cookies et traceurs, déplié dans le panneau (même contenu que la page /cookies).
+  var ALWAYS = [
+    ["vt_session", "Cookie", "Garder votre session de membre ouverte", "30 jours"],
+    ["vt_oauth_state", "Cookie", "Sécuriser la connexion avec GitHub", "10 minutes"],
+    ["vt-consent", "Stockage local", "Mémoriser vos choix sur ce panneau", "6 mois"],
+    ["vt-theme", "Stockage local", "Mémoriser le thème clair ou sombre", "Jusqu'à effacement"],
+    ["vt-device", "Stockage local", "Éviter qu'un appareil note deux fois un outil", "Jusqu'à effacement"],
+    ["cf2-…", "Stockage local", "Progression sur « Comment faire ? »", "Jusqu'à effacement"]
+  ];
+  var WITH_CONSENT = {
+    polices: { who: "Google Fonts", domains: "fonts.googleapis.com, fonts.gstatic.com", refuse: "polices de votre appareil" },
+    images: { who: "Google et GitHub", domains: "www.google.com, gstatic.com, opengraph.githubassets.com, avatars.githubusercontent.com", refuse: "initiale ou image générée" },
+    videos: { who: "Plateforme vidéo externe", domains: "aucune vidéo externe intégrée pour le moment", refuse: "bouton « Afficher la vidéo »" }
+  };
+
+  function details() {
+    var always = ALWAYS.map(function (r) {
+      return "<li><code>" + esc(r[0]) + "</code><span>" + esc(r[2]) + "</span><small>" + esc(r[1]) + " · " + esc(r[3]) + "</small></li>";
+    }).join("");
+    var consent = USAGES.map(function (u) {
+      var d = WITH_CONSENT[u.id];
+      return "<li><b>" + esc(u.label) + "</b><span>" + esc(d.who) + " : " + esc(d.domains) + "</span><small>Si vous refusez : " + esc(d.refuse) + "</small></li>";
+    }).join("");
+    return "<div class=\"vtc-details\" id=\"vtc-details\" hidden>" +
+      "<h3>Toujours actifs <span>nécessaires au fonctionnement</span></h3><ul class=\"vtc-dl\">" + always + "</ul>" +
+      "<h3>Avec votre accord <span>rien n'est chargé avant</span></h3><ul class=\"vtc-dl\">" + consent + "</ul>" +
+      "<p class=\"vtc-note\">Aucune mesure d'audience, aucune publicité, aucun bouton de réseau social. Votre choix est conservé 6 mois. " +
+      "<a href=\"/cookies\">Page complète</a></p></div>";
+  }
+
+  function head(sub) {
+    return "<div class=\"vtc-head\"><span class=\"vtc-pill\"><b>Cookies</b> " + esc(sub) + "</span></div>" +
+      "<h2 id=\"vtc-title\">Paramétrer vos <em class=\"vtc-grad\">choix</em></h2>";
+  }
+
+  function more(label) {
+    return "<button type=\"button\" class=\"vtc-more\" aria-expanded=\"false\" aria-controls=\"vtc-details\">" +
+      "<span>" + esc(label) + "</span><span class=\"vtc-chev\" aria-hidden=\"true\">›</span></button>" + details();
+  }
+
   function screenFirst() {
-    return "<h2 id=\"vtc-title\">Paramétrer vos choix</h2>" +
-      "<p id=\"vtc-desc\">Avec votre accord, ce site charge des polices, des images et des vidéos depuis des services externes. " +
-      "<a href=\"/cookies\">En savoir plus sur les cookies et traceurs</a>.</p>" +
+    return head("Vos choix, en un clic") +
+      "<p id=\"vtc-desc\">Avec votre accord, ce site charge des polices, des images et des vidéos depuis des services externes. Rien n'est chargé avant votre réponse.</p>" +
+      more("En savoir plus sur les cookies et traceurs") +
       "<div class=\"vtc-actions\">" +
       "<button type=\"button\" class=\"vtc-btn\" data-vtc=\"refuse\">Tout refuser</button>" +
       "<button type=\"button\" class=\"vtc-btn\" data-vtc=\"custom\">Personnaliser</button>" +
@@ -148,9 +188,10 @@
         "<span class=\"vtc-track\" aria-hidden=\"true\"><span class=\"vtc-thumb\"></span></span>" +
         "<span class=\"vtc-state\" aria-hidden=\"true\">" + (on ? "Oui" : "Non") + "</span></button></li>";
     }).join("");
-    return "<h2 id=\"vtc-title\">Paramétrer vos choix</h2>" +
+    return head("Usage par usage") +
       "<p id=\"vtc-desc\">Choisissez usage par usage. Les éléments nécessaires au fonctionnement du site (connexion, thème, " +
-      "mémorisation de ce choix) sont toujours actifs. <a href=\"/cookies\">Détail des cookies et traceurs</a>.</p>" +
+      "mémorisation de ce choix) sont toujours actifs.</p>" +
+      more("Détail des cookies et traceurs") +
       "<ul class=\"vtc-list\">" + rows + "</ul>" +
       "<div class=\"vtc-actions\"><button type=\"button\" class=\"vtc-btn\" data-vtc=\"save\">Enregistrer mes choix</button></div>";
   }
@@ -172,6 +213,15 @@
     document.body.appendChild(panel);
 
     panel.addEventListener("click", function (e) {
+      var moreBtn = e.target.closest(".vtc-more");
+      if (moreBtn) {
+        var box = panel.querySelector("#vtc-details");
+        var open = moreBtn.getAttribute("aria-expanded") !== "true";
+        moreBtn.setAttribute("aria-expanded", String(open));
+        box.hidden = !open;
+        if (open) box.scrollIntoView({ block: "nearest" });
+        return;
+      }
       var sw = e.target.closest(".vtc-switch");
       if (sw) {
         var id = sw.getAttribute("data-usage");
